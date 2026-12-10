@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Testy wiedzy | ON-ARCH Akademia</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -164,6 +164,18 @@
         <div class="cc-meta-item"><span>45</span> pytań</div>
         <div class="cc-meta-item"><span>3</span> części</div>
         <div class="cc-meta-item">Teoria · Rysunek odręczny · Vectorworks</div>
+      </div>
+    </div>
+    <div class="course-card" onclick="selectCourse('PM')">
+      <div class="cc-top">
+        <div class="cc-num">PM</div>
+        <div class="cc-name">Projektowanie Mebli</div>
+        <div class="cc-code">Furniture Design Course</div>
+      </div>
+      <div class="cc-meta">
+        <div class="cc-meta-item"><span>20</span> pytań</div>
+        <div class="cc-meta-item"><span>2</span> części</div>
+        <div class="cc-meta-item">Teoria · AutoCAD</div>
       </div>
     </div>
   </div>
@@ -331,6 +343,37 @@ const COURSES = {
         {q:"Format DWG to:",opts:["Format PDF","Natywny format pliku AutoCAD","Format obrazu","Format arkusza kalkulacyjnego"],ans:1},
         {q:"Polecenie FILLET zaokrągla:",opts:["Tekst","Naroża dwóch linii łukiem o zadanym promieniu","Blok","Warstwę"],ans:1},
       ]},
+    ]
+  },
+
+  PM: {
+    name: 'Projektowanie Mebli',
+    nameEn: 'Furniture Design Course',
+    sections: [
+      { name:"Teoria projektowania mebli", desc:"Płyty, materiały, okucia, systemy meblowe, pomiary", questions:[
+        {q:"Płyta meblowa melaminowana to:",opts:["Płyta z litego drewna","Płyta z włókien mineralnych","Płyta wiórowa pokryta papierem impregnowanym żywicą melaminową","Płyta pokryta szkłem"],ans:2},
+        {q:"MDF lepiej niż płyta wiórowa nadaje się do frezowania i lakierowania, ponieważ:",opts:["Ma jednorodną, gęstą strukturę włókien","Jest wykonana z litego drewna","Jest zawsze cieńsza","Jest pokryta szkłem"],ans:0},
+        {q:"Cienka płyta HDF w meblach skrzyniowych służy najczęściej jako:",opts:["Boki korpusu","Plecy szafki lub dno szuflady","Blat kuchenny","Front szuflady"],ans:1},
+        {q:"Fornir to:",opts:["Tworzywo imitujące drewno","Lakier do frezowanego MDF","Okleina z PVC","Cienka warstwa naturalnego drewna naklejona na płytę"],ans:3},
+        {q:"Zawieszki meblowe służą do:",opts:["Mocowania szafki wiszącej do ściany z możliwością regulacji","Łączenia frontu z korpusem","Wysuwania szuflad","Podświetlania wnętrza szafki"],ans:0},
+        {q:"Funkcja cichego domykania (soft close) w szufladach i zawiasach to:",opts:["Zamek zabezpieczający przed dziećmi","Oświetlenie wnętrza","Mechanizm amortyzujący ruch na końcu zamykania, który zapobiega trzaskaniu","Wzmocnienie korpusu"],ans:2},
+        {q:"Podnośniki frontów stosuje się w:",opts:["Szufladach kuchennych","Szafkach wiszących z frontem otwieranym do góry","Drzwiach przesuwnych szafy","Nóżkach regulowanych"],ans:1},
+        {q:"Nóżki regulowane w szafkach kuchennych służą do:",opts:["Zawieszania szafki na ścianie","Blokowania drzwiczek","Łączenia blatu z korpusem","Wypoziomowania szafki na nierównej podłodze"],ans:3},
+        {q:"System otwierania frontów push-to-open (np. Tip-On) polega na tym, że:",opts:["Front otwiera się po lekkim naciśnięciu, bez uchwytu","Front otwiera się pilotem","Front otwiera się tylko od góry","Front wymaga kluczyka"],ans:0},
+        {q:"Drzwi przesuwne w szafie wnękowej wybiera się głównie, gdy:",opts:["Szafa nie ma pleców","Chcemy mieć w szafie mniej półek","Brakuje miejsca na otwieranie skrzydeł przed szafą","Nie ma możliwości wykonania frontów"],ans:2},
+        {q:"Dlaczego przy pomiarze pod zabudowę meblową nie zakłada się, że ściany tworzą idealny kąt 90°?",opts:["Bo meble zawsze wykonuje się z luzem 10 cm","W rzeczywistości ściany bywają krzywe, więc trzeba zmierzyć kąty, pion i poziom","Bo kąty nie mają wpływu na zabudowę","Bo wymiary podaje producent płyty"],ans:1},
+        {q:"NCS i RAL to:",opts:["Rodzaje płyt meblowych","Systemy zawieszek","Rodzaje okuć szufladowych","Wzorniki kolorów używane m.in. do określania barwy lakierów"],ans:3},
+        {q:"System Le Mans w szafce narożnej służy do:",opts:["Wysuwania półek tak, aby wykorzystać przestrzeń narożnika","Zawieszania szafki na ścianie","Podświetlania wnętrza szafki","Cichego zamykania drzwiczek"],ans:0},
+        {q:"Miejsce łączenia blatu najlepiej zaplanować:",opts:["Tuż przy zlewie","Przy płycie grzewczej","W mało widocznym miejscu z podparciem pod spodem","W najbardziej eksponowanym miejscu"],ans:2}
+      ]},
+      { name:"AutoCAD – rysunek techniczny mebli", desc:"Warstwy, bloki, polecenia edycji, wydruk", questions:[
+        {q:"Warstwy (Layers) w AutoCAD służą do:",opts:["Zmiany jednostek rysunku","Organizacji elementów rysunku i kontroli ich widoczności","Tworzenia kopii obiektów","Eksportu do PDF"],ans:1},
+        {q:"Block w AutoCAD, np. szafka lub front meblowy powtarzany na rysunku, to:",opts:["Zgrupowany zestaw obiektów wielokrotnego użytku","Warstwa niedrukowana","Rodzaj linii wymiarowej","Styl kreskowania"],ans:0},
+        {q:"Polecenie OFFSET służy do:",opts:["Obrotu obiektu","Przycinania linii","Tworzenia równoległej kopii w zadanej odległości","Lustrzanego odbicia"],ans:2},
+        {q:"Polecenie TRIM służy do:",opts:["Przedłużania linii","Przycinania elementów do krawędzi granicznej","Zaokrąglania narożników","Skalowania obiektu"],ans:1},
+        {q:"Paper Space (Layout) służy do:",opts:["Rysowania modelu w skali 1:1","Importu bloków","Przygotowania rysunku do wydruku","Zmiany warstw"],ans:2},
+        {q:"Format DWG to:",opts:["Natywny format pliku AutoCAD","Format obrazu","Format arkusza kalkulacyjnego","Format wydruku PDF"],ans:0}
+      ]}
     ]
   },
 
