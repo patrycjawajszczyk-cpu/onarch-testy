@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wyniki testów | ON-ARCH Admin</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -192,6 +192,7 @@
           <option value="PW">Projektowanie Wnętrz (PW)</option>
           <option value="RAP">Roczna Akademia (RAP)</option>
           <option value="PO">Projektowanie Ogrodów (PO)</option>
+          <option value="PM">Projektowanie Mebli (PM)</option>
         </select>
       </div>
       <div class="filter-group">
@@ -222,6 +223,10 @@
 </div>
 
 <script>
+function courseCodeOf(k) {
+  return k.includes('Roczna') || k.includes('RAP') ? 'RAP' : k.includes('Ogrodów') ? 'PO' : k.includes('Mebli') ? 'PM' : 'PW';
+}
+
 const SUPABASE_URL = 'https://bksebyxrknubyokwuaby.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrc2VieXhya251Ynlva3d1YWJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4OTg0ODMsImV4cCI6MjA4ODQ3NDQ4M30.H_Su4c61dVmoQKP_NiIs-X7pGsFtc06eRqpxG19flAo';
 const PASSWORD = 'onarch2026';
@@ -275,7 +280,7 @@ function applyFilters() {
   const kursant = document.getElementById('filterKursant').value.toLowerCase();
   const wynik = document.getElementById('filterWynik').value;
   filteredData = allData.filter(r => {
-    if (kurs && !r.kurs.includes(kurs)) return false;
+    if (kurs && courseCodeOf(r.kurs) !== kurs) return false;
     if (kursant && !r.imie_nazwisko.toLowerCase().includes(kursant) && !r.email.toLowerCase().includes(kursant)) return false;
     if (wynik && r.wynik_status !== wynik) return false;
     return true;
@@ -303,7 +308,8 @@ function renderTable(data) {
   const sectionNames = {
     PW: ['Teoria','Rysunek','SketchUp/V-Ray'],
     RAP: ['Teoria+AI','Meblarstwo','Rysunek','SketchUp','AutoCAD'],
-    PO: ['Teoria','Rysunek','Vectorworks']
+    PO: ['Teoria','Rysunek','Vectorworks'],
+    PM: ['Teoria','AutoCAD']
   };
 
   let html = `<table>
@@ -319,7 +325,7 @@ function renderTable(data) {
   data.forEach((r, i) => {
     const date = new Date(r.data_testu).toLocaleDateString('pl-PL');
     const pass = r.wynik_status === 'pozytywny';
-    const courseCode = r.kurs.includes('RAP') ? 'RAP' : r.kurs.includes('Ogrodów') ? 'PO' : 'PW';
+    const courseCode = courseCodeOf(r.kurs);
     const names = sectionNames[courseCode] || ['S1','S2','S3'];
 
     const pills = [1,2,3,4,5].map(n => {
@@ -348,11 +354,12 @@ function showDetail(idx) {
   const pass = r.wynik_status === 'pozytywny';
   const date = new Date(r.data_testu).toLocaleDateString('pl-PL');
   const time = new Date(r.data_testu).toLocaleTimeString('pl-PL', {hour:'2-digit',minute:'2-digit'});
-  const courseCode = r.kurs.includes('RAP') ? 'RAP' : r.kurs.includes('Ogrodów') ? 'PO' : 'PW';
+  const courseCode = courseCodeOf(r.kurs);
   const sectionNames = {
     PW: ['Teoria projektowania wnętrz','Rysunek techniczny','SketchUp i V-Ray'],
     RAP: ['Teoria i AI','Meblarstwo','Rysunek techniczny','SketchUp i V-Ray','AutoCAD'],
-    PO: ['Teoria projektowania ogrodów','Rysunek odręczny i techniczny','Vectorworks']
+    PO: ['Teoria projektowania ogrodów','Rysunek odręczny i techniczny','Vectorworks'],
+    PM: ['Teoria projektowania mebli','AutoCAD – rysunek techniczny mebli']
   };
   const names = sectionNames[courseCode] || [];
 
